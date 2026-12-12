@@ -73,6 +73,31 @@ if foto is not None:
         hasil = hasil @ M.T
 
     hasil = np.clip(hasil, 0, 255).astype(np.uint8)
+    st.divider()
+    st.subheader("Proses Perhitungan Matriks")
+
+    if pilihan == "Asli":
+        st.write("Foto ditampilkan tanpa perubahan matriks filter.")
+
+    else:
+        st.write("Matriks filter yang digunakan:")
+        st.code(str(M))
+
+        rgb_awal = matriks_foto[0, 0]
+        rgb_hasil = rgb_awal @ M.T
+
+        st.write("Contoh perhitungan satu piksel foto:")
+        st.write("RGB awal (R, G, B):", rgb_awal.astype(int).tolist())
+
+        st.write("Perkalian matriks:")
+        st.code(
+            f"M x RGB = {rgb_hasil.tolist()}"
+        )
+
+        st.write(
+            "RGB setelah filter:",
+            rgb_hasil.astype(int).tolist()
+        )
     gambar_hasil = Image.fromarray(hasil)
 
     st.divider()
